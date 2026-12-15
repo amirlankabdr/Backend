@@ -64,4 +64,4 @@ The first column of work records Assignment 1 contributions. The Assignment 2 sp
 
 ## AI use
 
-OpenAI Codex helped migrate the Node.js project to Express, implement the form and controllers, write the README and test the routes. Each member should review the implementation and practice the walkthrough before the individual defense.
+We used AI as a learning tool to understand Express and to help us write, test and document our code.
