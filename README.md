@@ -54,13 +54,15 @@ Storage is designed for a small, single-process classroom demo. Synchronous file
 
 ## Team contributions — IT-2506
 
-The first column of work records Assignment 1 contributions. The Assignment 2 split is proposed for team review and defense.
+### Proposed Assignment 2 responsibilities
 
-| Member | Assignment 1 | Proposed Assignment 2 responsibility |
+| Member | Backend work | Defense demo |
 | --- | --- | --- |
-| Aslanuly Ulanbek | HTTP server and package setup | Express setup, router and logger |
-| Shatha Jawas | HTML and CSS | Contact form, navigation and static styles |
-| Amirlan Kabdyrakym | File handling and README | Controllers, JSON storage, validation and documentation |
+| Aslanuly Ulanbek | Configure Express and static files in `app.js`, implement `middleware/logger.js` and connect the final 404 handler. | Open `/style.css` and an unknown URL. Show both log entries and explain why the 404 handler runs last. |
+| Shatha Jawas | Define GET routes in `routes/index.js` and implement the page, search and item handlers in `controllers/pages.js`. Validate `req.query.q` and read `req.params.id`. | Compare `/search?q=teams` and `/item/42`, then show why `/search` returns 400. |
+| Amirlan Kabdyrakym | Configure `express.urlencoded` in `app.js`, connect POST /contact in `routes/index.js` and implement body validation and JSON storage in `controllers/contact.js`. | Submit two messages and show both in `data/messages.json`. Omit a field in Postman and verify that the 400 response leaves the file unchanged. |
+
+For individual practice, each member should also serve the stylesheet and test both valid and incomplete form submissions.
 
 ## AI use
 
