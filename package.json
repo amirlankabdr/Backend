@@ -1,13 +1,22 @@
 {
   "name": "teamup",
   "version": "1.0.0",
-  "description": "TeamUp - Student Collaboration and Group Project Management Platform (Assignment 1: pure Node.js server)",
-  "main": "server.js",
+  "description": "TeamUp - Assignment 2 with Express",
+  "main": "app.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node app.js",
+    "dev": "node --watch app.js"
   },
-  "keywords": ["nodejs", "http", "teamup", "student", "projects"],
+  "keywords": [
+    "nodejs",
+    "express",
+    "teamup",
+    "student",
+    "projects"
+  ],
   "author": "Aslanuly Ulanbek, Shatha Jawas, Amirlan Kabdyrakym",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
 }

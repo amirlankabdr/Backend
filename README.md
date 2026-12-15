@@ -1,87 +1,67 @@
-# TeamUp
+# TeamUp — Assignment 2
 
-**Student Collaboration and Group Project Management Platform**
+TeamUp is a student group project planner. This Express version serves the project overview, introduces the team and saves contact messages locally. The board on the home page shows sample data.
 
-*Work together. Stay organized. Achieve more.*
+## Run locally
 
-TeamUp is a web-based platform that helps university students organize and manage their group academic projects. Students will be able to create projects, form teams, assign tasks, track deadlines, monitor progress, share files and discuss tasks in comments. Team contribution analytics will make collaborative work more transparent.
+Install Node.js 18 or newer with npm. Extract the ZIP, open a terminal in the folder containing package.json and run
 
-This repository contains **Assignment 1** of the course *Web Technologies 2 (Back End)*, Astana IT University: an information website served by a server written with **built-in Node.js modules only** (`http`, `fs`, `path`). No Express and no external dependencies.
+```sh
+npm ci
+npm start
+```
 
-## Team members
-
-| # | Full name | Email | Group | Main files |
-|---|-----------|-------|------|------------|
-| 1 | Aslanuly Ulanbek | 253613@astanait.edu.kz | IT-2506 | `server.js`, `package.json`, `.gitignore` |
-| 2 | Shatha Jawas | 255858@astanait.edu.kz | IT-2506 | `views/*.html`, `public/style.css` |
-| 3 | Amirlan Kabdyrakym | 255813@astanait.edu.kz | IT-2506 | `fileHandler.js`, `README.md` |
+Open http://localhost:3000 and stop the server with Ctrl+C. Use `npm run dev` for automatic restarts during development. The PORT environment variable overrides port 3000.
 
 ## Project structure
 
+```text
+app.js                  Express setup and startup
+routes/index.js         HTTP methods and paths
+controllers/pages.js    HTML pages, search, item and 404 handlers
+controllers/contact.js  Form validation and file storage
+middleware/logger.js    Request method and URL logging
+public/style.css        Shared styles
+views/                  index.html, about.html, contact.html, 404.html
+data/messages.json      Private array of saved messages
+package.json            Scripts and dependencies
+package-lock.json       Locked dependency versions
+README.md               Setup and demonstration guide
 ```
-TeamUp/
-├── public/
-│   └── style.css        # shared styles for all pages
-├── views/
-│   ├── index.html       # Home
-│   ├── about.html       # About
-│   ├── contact.html     # Contact
-│   └── 404.html         # Not found page
-├── server.js            # HTTP server, routing, status codes, logging
-├── fileHandler.js       # reads files with fs.readFile, sets Content-Type
-├── package.json
-├── README.md
-└── .gitignore
-```
-
-## Installation and running
-
-Requirements: [Node.js](https://nodejs.org/) 18 or newer. No `npm install` is needed because the project has no dependencies.
-
-```bash
-git clone https://github.com/amirlankabdr/Backend.git
-cd Backend
-npm start            # or: node server.js
-```
-
-Open http://localhost:3000 in the browser. Every request is logged in the terminal, for example:
-
-```
-[2026-12-11T15:30:00.000Z] GET /about
-```
-
-To use another port: `PORT=4000 npm start`.
 
 ## Routes
 
-| Method | URL | Response | Status |
-|--------|-----|----------|--------|
-| GET | `/` | Home page: project name, description, team, planned features | 200 |
-| GET | `/about` | Information about the team and the project | 200 |
-| GET | `/contact` | Team contacts: emails and GitHub links | 200 |
-| GET | `/style.css` | Shared stylesheet (`text/css`) | 200 |
-| GET | any other URL | 404 page | 404 |
-| POST / PUT / DELETE … | `/`, `/about`, `/contact`, `/style.css` | `405 Method Not Allowed` | 405 |
-| any | a page whose file cannot be read | `500 Internal Server Error` | 500 |
+| Method | Path | Expected result |
+| --- | --- | --- |
+| GET | / | 200 home page |
+| GET | /about | 200 team and project overview |
+| GET | /contact | 200 contact form and team details |
+| POST | /contact | 303 redirect to /contact#sent after saving, 400 for missing or blank fields, 500 for storage errors |
+| GET | /search?q=teams | 200 text showing teams, 400 for missing or blank q |
+| GET | /item/42 | 200 text showing the id from /item/:id |
+| GET | /style.css | 200 CSS from public |
+| Any | Unknown path | 404 HTML page |
 
-HTML is sent with `Content-Type: text/html; charset=utf-8`, CSS with `Content-Type: text/css; charset=utf-8`.
+## Defense walkthrough
 
-## Testing
+1. Open /style.css and check the terminal. The logger runs before express.static so even stylesheet requests appear. Calling next() passes control to the next middleware.
+2. Compare /search?q=teams with /item/42. The first reads req.query.q after the question mark. The second reads req.params.id from the URL path. Try /search without q for a 400.
+3. Submit two messages through /contact. express.urlencoded parses the form into req.body. The controller reads the array, appends one entry and replaces the file using a temporary file. Check both entries after restarting. The 303 redirects the browser to a GET so refreshing does not repeat the POST.
+4. In Postman send POST /contact with Body set to x-www-form-urlencoded. Include name and email but omit message. Expect 400 and no change to the file. This bypasses the browser's required fields.
+5. Visit /data/messages.json. Only public files are served, so the final app.use handler returns the custom 404 page.
 
-Routes were tested with `curl` (they can also be tested in the browser or Postman):
+Storage is designed for a small, single-process classroom demo. Synchronous file operations pause other requests during each save. Use sample contact details for testing.
 
-```bash
-curl -i http://localhost:3000/            # 200, text/html
-curl -i http://localhost:3000/about       # 200, text/html
-curl -i http://localhost:3000/contact     # 200, text/html
-curl -i http://localhost:3000/style.css   # 200, text/css
-curl -i http://localhost:3000/unknown     # 404, text/html (404 page)
-curl -i -X POST http://localhost:3000/about   # 405
-```
+## Team contributions — IT-2506
 
-To check the 500 error, temporarily rename `views/about.html` and open `/about`.
+The first column of work records Assignment 1 contributions. The Assignment 2 split is proposed for team review and defense.
 
-## Use of AI tools
+| Member | Assignment 1 | Proposed Assignment 2 responsibility |
+| --- | --- | --- |
+| Aslanuly Ulanbek | HTTP server and package setup | Express setup, router and logger |
+| Shatha Jawas | HTML and CSS | Contact form, navigation and static styles |
+| Amirlan Kabdyrakym | File handling and README | Controllers, JSON storage, validation and documentation |
 
-We used an AI assistant while working on this assignment. It helped us plan the project, and it generated a first version of the code and of this README. Every team member reviewed, ran and tested the code, adapted it to our project, and understant how each part works. 
+## AI use
 
+OpenAI Codex helped migrate the Node.js project to Express, implement the form and controllers, write the README and test the routes. Each member should review the implementation and practice the walkthrough before the individual defense.
