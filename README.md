@@ -131,13 +131,13 @@ Storage is designed for a small, single-process classroom demo. Synchronous file
 
 ## Team contributions — IT-2506
 
-### Proposed Assignment 3 responsibilities
+### Assignment 3 responsibilities
 
 | Member | Backend work | Defense demo |
 | --- | --- | --- |
-| Aslanuly Ulanbek | `db/index.js`, `db/schema.sql`, the ER diagram, `.env` settings and startup in `app.js`. | Show the tables, the foreign key and the connection pool. Stop PostgreSQL and show the 500. |
-| Shatha Jawas | Task CRUD and validation in `controllers/tasks.js`, and `controllers/projects.js`. | Create, update and delete a task. Explain `$1` parameters and the JOIN. |
-| Amirlan Kabdyrakym | `routes/api.js`, `middleware/apiErrors.js`, `controllers/info.js`, `controllers/external.js` and the Postman collection. | Run the collection. Show the JSON 404 and the 502. |
+| Aslanuly Ulanbek | Database: `db/index.js`, `db/schema.sql`, the ER diagram, `.env` settings and startup in `app.js`. | Show the two tables, the foreign key and the connection pool. Stop PostgreSQL and show the 500. |
+| Shatha Jawas | Task CRUD and validation in `controllers/tasks.js`, and the project list in `controllers/projects.js`. | Create, read, update and delete a task. Show a 400 and a 404. Explain `$1` parameters and the JOIN. |
+| Amirlan Kabdyrakym | API routes and `express.json()` in `routes/api.js`, `middleware/apiErrors.js`, `controllers/info.js`, `controllers/external.js` and the Postman collection. | Run the collection. Show the JSON 404, the external API and its 502. |
 
 ### Proposed Assignment 2 responsibilities
 
